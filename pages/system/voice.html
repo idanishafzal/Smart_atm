@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Voice Command</title>
+
+<link rel="stylesheet" href="../../assets/css/style.css">
+
+<style>
+
+.mic{
+font-size:60px;
+margin:20px 0;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.1)}
+100%{transform:scale(1)}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="atm">
+
+<div class="side"></div>
+
+<div class="screen">
+
+<div class="header">
+Voice Command
+</div>
+
+<div class="content">
+
+<h3>Speak Your Command</h3>
+
+<div class="mic">🎤</div>
+
+<p id="status">
+Press Start and speak
+</p>
+
+<button onclick="startVoice()">
+Start Listening
+</button>
+
+<button onclick="window.location='../dashboard/dashboard.html'">
+Back
+</button>
+
+</div>
+
+</div>
+
+<div class="side"></div>
+
+</div>
+
+<script src="../../assets/js/bank.js"></script>
+<script src="../../assets/js/voice.js"></script>
+
+</body>
+
+</html>

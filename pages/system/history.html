@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Transaction History</title>
+
+<link rel="stylesheet" href="../../assets/css/style.css">
+
+<style>
+
+#historyList{
+list-style:none;
+margin-top:20px;
+}
+
+#historyList li{
+background:#1e293b;
+padding:10px;
+margin-bottom:10px;
+border-radius:6px;
+border-left:5px solid #22c55e;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="atm">
+
+<div class="side"></div>
+
+<div class="screen">
+
+<div class="header">
+Transaction History
+</div>
+
+<div class="content">
+
+<h3>Your Transactions</h3>
+
+<ul id="historyList"></ul>
+
+<br>
+
+<button onclick="window.location='../dashboard/dashboard.html'">
+Back
+</button>
+
+</div>
+
+</div>
+
+<div class="side"></div>
+
+</div>
+
+<script>
+
+let history =
+JSON.parse(localStorage.getItem("history") || "[]");
+
+let list =
+document.getElementById("historyList");
+
+if(history.length === 0){
+
+list.innerHTML =
+"<p>No transactions yet.</p>";
+
+}
+
+history.forEach(t => {
+
+let li = document.createElement("li");
+
+li.innerText =
+t.type + " ₹" + t.amount + " | " + t.time;
+
+list.appendChild(li);
+
+});
+
+</script>
+
+</body>
+
+</html>

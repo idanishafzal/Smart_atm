@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Face Authentication</title>
+
+<link rel="stylesheet" href="../../assets/css/style.css">
+
+</head>
+
+<body class="center">
+
+<div class="atm-container">
+
+<h2>Smart Voice ATM</h2>
+
+<h3>Face Authentication</h3>
+
+<video id="video" autoplay style="width:100%;border-radius:10px;"></video>
+
+<br><br>
+
+<button onclick="verifyFace()">Verify Face</button>
+
+<button onclick="cancelAuth()">Cancel</button>
+
+<p id="status" class="status"></p>
+
+</div>
+
+<script>
+
+let stream;
+
+/* OPEN CAMERA */
+
+const video = document.getElementById("video");
+
+navigator.mediaDevices.getUserMedia({video:true})
+
+.then(s=>{
+stream = s;
+video.srcObject = stream;
+})
+
+.catch(err=>{
+document.getElementById("status").innerText="Camera access denied";
+});
+
+
+/* VERIFY FACE */
+
+function verifyFace(){
+
+document.getElementById("status").innerText =
+"Face verified successfully";
+
+stopCamera();
+
+setTimeout(function(){
+
+window.location="../dashboard/dashboard.html";
+
+},1500);
+
+}
+
+
+/* CANCEL AUTH */
+
+function cancelAuth(){
+
+stopCamera();
+
+window.location="../../index.html";
+
+}
+
+
+/* STOP CAMERA */
+
+function stopCamera(){
+
+if(stream){
+
+stream.getTracks().forEach(track=>track.stop());
+
+}
+
+}
+
+</script>
+<script>
+guideFace();
+</script>
+</body>
+
+</html>

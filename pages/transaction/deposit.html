@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Deposit Money</title>
+
+<link rel="stylesheet" href="../../assets/css/style.css">
+
+</head>
+
+<body>
+
+<div class="atm">
+
+<div class="side"></div>
+
+<div class="screen">
+
+<div class="header">
+Deposit Money
+</div>
+
+<div class="content">
+
+<h3>Enter Deposit Amount</h3>
+
+<input id="amount" type="number" placeholder="Enter amount">
+
+<br><br>
+
+<button onclick="depositMoney()">
+Deposit
+</button>
+
+<button onclick="window.location='../dashboard/dashboard.html'">
+Back
+</button>
+
+<p id="status" class="status"></p>
+
+</div>
+
+</div>
+
+<div class="side"></div>
+
+</div>
+
+<script src="../../assets/js/bank.js"></script>
+
+<script>
+
+function depositMoney(){
+
+let amount = document.getElementById("amount").value;
+
+if(amount === "" || amount <= 0){
+document.getElementById("status").innerText =
+"Please enter valid amount";
+return;
+}
+
+deposit(amount);
+
+document.getElementById("status").innerText =
+"₹" + amount + " deposited successfully";
+
+}
+
+</script>
+<script>
+guideDeposit();
+</script>
+</body>
+</html>

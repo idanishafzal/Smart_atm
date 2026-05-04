@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Smart Voice ATM</title>
+
+<link rel="stylesheet" href="../../assets/css/style.css">
+
+</head>
+
+<body>
+
+<div class="atm">
+
+<!-- LEFT SIDE BUTTONS -->
+
+<div class="side">
+
+<button onclick="checkBalance()">BAL</button>
+<button onclick="goWithdraw()">WDR</button>
+<button onclick="goDeposit()">DEP</button>
+<button onclick="viewHistory()">HIS</button>
+
+</div>
+
+<!-- ATM SCREEN -->
+
+<div class="screen">
+
+<div class="header">
+SMART VOICE ATM
+</div>
+
+<div class="content">
+
+<div class="balance">
+<p id="balance"></p>
+</div>
+
+<div class="grid">
+
+<div class="tile" onclick="goWithdraw()">
+Withdraw Cash
+</div>
+
+<div class="tile" onclick="goDeposit()">
+Deposit Money
+</div>
+
+<div class="tile" onclick="viewHistory()">
+Transaction History
+</div>
+
+<div class="tile" onclick="window.location='../system/voice.html'">
+Voice Command
+</div>
+
+<!-- NEW TEAM TILE -->
+
+<div class="tile" onclick="window.location='../system/team.html'">
+Team Details
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT SIDE BUTTONS -->
+
+<div class="side">
+
+<button onclick="window.location='../system/help.html'">
+HELP
+</button>
+
+<button onclick="window.location='../transaction/receipt.html'">
+RCPT
+</button>
+
+<button onclick="window.location='../system/team.html'">
+TEAM
+</button>
+
+<button onclick="window.location='../../index.html'">
+EXIT
+</button>
+
+<button onclick="window.location='../system/admin.html'">
+ADMIN
+</button>
+
+</div>
+
+</div>
+
+<!-- JS FILES -->
+
+<script src="../../assets/js/bank.js"></script>
+<script src="../../assets/js/voice.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+setTimeout(function(){
+
+let speech = new SpeechSynthesisUtterance(
+"स्मार्ट वॉइस एटीएम में आपका स्वागत है। मदद के लिए मदद बोलें।"
+);
+
+speech.lang = "hi-IN";
+speech.rate = 1;
+
+/* speech ke baad listening start */
+
+speech.onend = function(){
+recognition.start();
+};
+
+speechSynthesis.speak(speech);
+
+},1000);
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Fingerprint Verification</title>
+
+<link rel="stylesheet" href="../../assets/css/style.css">
+
+<style>
+
+/* SCAN PROGRESS BAR */
+
+.progress{
+width:100%;
+height:6px;
+background:#1e293b;
+border-radius:4px;
+margin-top:15px;
+overflow:hidden;
+}
+
+#scanBar{
+width:0%;
+height:100%;
+background:#22c55e;
+}
+
+</style>
+
+</head>
+
+<body class="center">
+
+<div class="atm-container">
+
+<h2>Fingerprint Verification</h2>
+
+<div class="fingerprint-box">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png">
+
+<div class="scan-line"></div>
+
+</div>
+
+<p id="status" class="status">
+Place your finger on the scanner
+</p>
+
+<div class="progress">
+<div id="scanBar"></div>
+</div>
+
+<br>
+
+<button onclick="verifyFingerprint()">
+Scan Fingerprint
+</button>
+
+</div>
+
+<script src="../../assets/js/fingerprint.js"></script>
+
+<script>
+
+/* VOICE GUIDE */
+
+guideFingerprint();
+
+</script>
+
+</body>
+
+</html>

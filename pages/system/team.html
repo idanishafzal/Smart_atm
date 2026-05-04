@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Team - Smart Voice ATM</title>
+
+<link rel="stylesheet" href="../../assets/css/style.css">
+
+<style>
+
+/* PAGE TITLE */
+
+.team-title{
+text-align:center;
+margin:30px 0;
+font-size:28px;
+color:#fff;
+}
+
+/* TEAM LEADER */
+
+.team-leader{
+display:flex;
+justify-content:center;
+margin-bottom:40px;
+}
+
+/* TEAM GRID */
+
+.team-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:30px;
+max-width:700px;
+margin:auto;
+}
+
+/* MEMBER CARD */
+
+.member-card{
+background:#0d1020;
+border-radius:16px;
+padding:25px;
+text-align:center;
+border:1px solid rgba(255,255,255,.1);
+transition:.3s;
+}
+
+.member-card:hover{
+transform:translateY(-6px);
+box-shadow:0 0 20px rgba(127,124,255,.4);
+}
+
+/* LEADER CARD */
+
+.leader-card{
+background:linear-gradient(135deg,#6d5dfc,#a855f7);
+transform:scale(1.05);
+}
+
+/* IMAGE */
+
+.member-card img{
+width:100px;
+height:100px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:15px;
+border:3px solid #7f7cff;
+}
+
+/* TEXT */
+
+.member-card h3{
+margin:5px 0;
+color:#fff;
+}
+
+.member-card p{
+font-size:14px;
+color:#cfd3ff;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+display:block;
+margin:40px auto;
+padding:10px 25px;
+background:#7f7cff;
+border:none;
+border-radius:8px;
+color:white;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body style="background:#080b1a; font-family:sans-serif;">
+
+<h2 class="team-title">👨‍💻 SIC DYNAMOS</h2>
+
+<!-- TEAM LEADER -->
+
+<div class="team-leader">
+
+<div class="member-card leader-card">
+
+<img src="../../assets/images/danish.jpeg">
+
+<h3>Danish Afzal</h3>
+
+<p><strong>Team Leader & MODEL BUILDER </strong></p>
+
+</div>
+
+</div>
+
+<!-- TEAM MEMBERS -->
+
+<div class="team-grid">
+
+<div class="member-card">
+
+<img src="../../assets/images/faizan.jpg">
+
+<h3>Faizan Raza</h3>
+
+<p>RESEARCH & TESTING</p>
+
+</div>
+
+<!-- <div class="member-card">
+
+<img src="../../assets/images/.jpg">
+
+<h3></h3>
+
+<p>VICE LEADER & REPRESENTOR</p>
+
+</div> -->
+
+<div class="member-card">
+
+<img src="../../assets/images/farhaan.jpg">
+
+<h3>Farhaan Husain</h3>
+
+<p>Data Lead</p>
+
+</div>
+
+<!-- <div class="member-card">
+
+<img src="../../assets/images/.jpg">
+
+<h3></h3>
+
+<p>Data Lead</p>
+
+</div> -->
+
+</div>
+
+<!-- BACK BUTTON -->
+
+<button class="back-btn" onclick="window.location='../dashboard/dashboard.html'">
+⬅ Back to Dashboard
+</button>
+
+</body>
+
+</html>

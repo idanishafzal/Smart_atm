@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Dispensing Cash</title>
+
+<link rel="stylesheet" href="../../assets/css/style.css">
+
+<style>
+
+.cashbox{
+text-align:center;
+margin-top:40px;
+}
+
+.cash{
+font-size:60px;
+animation:drop 1.5s infinite;
+}
+
+@keyframes drop{
+
+0%{transform:translateY(-20px)}
+50%{transform:translateY(10px)}
+100%{transform:translateY(-20px)}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="atm">
+
+<div class="side"></div>
+
+<div class="screen">
+
+<div class="header">
+Dispensing Cash
+</div>
+
+<div class="content">
+
+<div class="cashbox">
+
+<h3>Please Collect Your Cash</h3>
+
+<div class="cash">💵</div>
+
+<p id="amount"></p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="side"></div>
+
+</div>
+
+<script>
+
+let receipt =
+JSON.parse(localStorage.getItem("receipt") || "null");
+
+if(receipt){
+
+document.getElementById("amount").innerText =
+"Amount: ₹" + receipt.amount;
+
+}
+
+speechSynthesis.speak(
+new SpeechSynthesisUtterance("Please collect your cash")
+);
+
+setTimeout(function(){
+
+window.location="../transaction/receipt.html";
+
+},3000);
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>ATM Admin Panel</title>
+
+<link rel="stylesheet" href="../../assets/css/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-bottom:20px;
+}
+
+.stat{
+background:#1e293b;
+padding:15px;
+border-radius:8px;
+text-align:center;
+}
+
+.stat h4{
+margin-bottom:5px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+border:1px solid #374151;
+padding:8px;
+text-align:center;
+}
+
+th{
+background:#1f3c88;
+color:white;
+}
+
+.chartbox{
+margin-top:25px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="atm">
+
+<div class="side"></div>
+
+<div class="screen">
+
+<div class="header">
+ATM Admin Dashboard
+</div>
+
+<div class="content">
+
+<!-- STATS -->
+
+<div class="stats">
+
+<div class="stat">
+<h4>Total Withdraw</h4>
+<p id="totalWithdraw">₹0</p>
+</div>
+
+<div class="stat">
+<h4>Total Deposit</h4>
+<p id="totalDeposit">₹0</p>
+</div>
+
+<div class="stat">
+<h4>Transactions</h4>
+<p id="totalCount">0</p>
+</div>
+
+</div>
+
+<!-- CHART -->
+
+<div class="chartbox">
+<canvas id="chart"></canvas>
+</div>
+
+<!-- TABLE -->
+
+<table id="table">
+
+<tr>
+<th>Type</th>
+<th>Amount</th>
+<th>Date & Time</th>
+</tr>
+
+</table>
+
+<br>
+
+<button onclick="window.location='../dashboard/dashboard.html'">
+Back to Dashboard
+</button>
+
+</div>
+
+</div>
+
+<div class="side"></div>
+
+</div>
+
+<script>
+
+let data =
+JSON.parse(localStorage.getItem("history") || "[]");
+
+let table =
+document.getElementById("table");
+
+let totalWithdraw = 0;
+let totalDeposit = 0;
+
+data.forEach(t => {
+
+let row = table.insertRow();
+
+row.insertCell(0).innerText = t.type;
+row.insertCell(1).innerText = "₹" + t.amount;
+row.insertCell(2).innerText = t.time;
+
+if(t.type === "Withdraw"){
+totalWithdraw += t.amount;
+}
+
+if(t.type === "Deposit"){
+totalDeposit += t.amount;
+}
+
+});
+
+document.getElementById("totalWithdraw").innerText =
+"₹" + totalWithdraw;
+
+document.getElementById("totalDeposit").innerText =
+"₹" + totalDeposit;
+
+document.getElementById("totalCount").innerText =
+data.length;
+
+
+/* CHART */
+
+const ctx = document.getElementById("chart");
+
+new Chart(ctx, {
+
+type:"bar",
+
+data:{
+
+labels:["Withdraw","Deposit"],
+
+datasets:[{
+
+label:"Transaction Amount",
+
+data:[totalWithdraw,totalDeposit],
+
+backgroundColor:["#ef4444","#22c55e"]
+
+}]
+
+},
+
+options:{
+scales:{
+y:{
+beginAtZero:true
+}
+}
+}
+
+});
+
+</script>
+
+</body>
+</html>
